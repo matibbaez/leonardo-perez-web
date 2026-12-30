@@ -1,0 +1,38 @@
+---
+import Stars from './Stars.astro';
+import { reviews, site } from '../data/site';
+---
+
+<section id="opiniones" class="section-y">
+    <div class="wrap">
+        <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-7">
+            <h2 class="title-lg">Lo que cuentan sus clientes</h2>
+
+            <div class="flex items-center gap-4">
+                <span class="font-serif text-7xl font-medium leading-[0.8] tracking-[-0.04em] text-navy-950 lining-nums">{site.google.rating}</span>
+                <div class="text-sm">
+                    <Stars size={18} />
+                    <p class="font-semibold text-navy-950">{site.google.count} reseñas en Google</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Una fila por reseña: cada una ocupa solo la altura de su texto. -->
+        <div class="mt-10 border-b border-line lg:mt-14">
+            {reviews.map((review) => (
+                <figure class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:gap-0 lg:py-11">
+                    <blockquote class="font-serif text-[1.625rem] font-medium leading-[1.25] text-pretty text-navy-950 lg:order-last lg:col-span-8 lg:col-start-5 lg:text-[2.125rem] lg:leading-[1.2]">
+                        “{review.text}”
+                    </blockquote>
+                    <figcaption class="text-sm leading-relaxed lg:col-span-3">
+                        <Stars />
+                        <span class="mt-1 block text-base font-semibold text-navy-950">{review.name}</span>
+                        {review.topic}<br />Google, {review.year}
+                    </figcaption>
+                </figure>
+            ))}
+        </div>
+
+        <a href={site.googleProfile} target="_blank" rel="noopener" class="link mt-6 text-navy-950">Leer todas las reseñas en Google</a>
+    </div>
+</section>

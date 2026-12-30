@@ -1,0 +1,46 @@
+---
+import Minus from '@lucide/astro/icons/minus';
+import Plus from '@lucide/astro/icons/plus';
+import { faqs } from '../data/site';
+---
+
+<section id="faq" class="section-y border-t border-line bg-white">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-0">
+        <div class="lg:col-span-4">
+            <div class="lg:sticky lg:top-32">
+                <h2 class="title-lg">Preguntas frecuentes</h2>
+                <p class="mt-5 max-w-sm leading-relaxed">Respuestas claras para iniciar su consulta legal con total tranquilidad.</p>
+            </div>
+        </div>
+
+        <div class="border-b border-line lg:col-span-7 lg:col-start-6">
+            {faqs.map(({ q, a }, i) => (
+                <details class="group border-t border-line" name="faq" open={i === 0}>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-navy-950 lg:py-6 [&::-webkit-details-marker]:hidden">
+                        <h3 class="text-[1.4rem] font-semibold leading-tight lg:text-[1.6rem]">{q}</h3>
+                        <span class="shrink-0 text-bronze-dark" aria-hidden="true">
+                            <Plus size={22} stroke-width={1.5} class="group-open:hidden" />
+                            <Minus size={22} stroke-width={1.5} class="hidden group-open:block" />
+                        </span>
+                    </summary>
+                    <p class="max-w-[40rem] pb-7 pr-6 leading-[1.75] [&_strong]:font-semibold [&_strong]:text-navy-950" set:html={a} />
+                </details>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Apertura animada con <details> nativo; donde no hay soporte, abre sin transición. */
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+        height: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: height 350ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms, content-visibility 350ms allow-discrete;
+    }
+    details[open]::details-content {
+        height: auto;
+        opacity: 1;
+    }
+</style>

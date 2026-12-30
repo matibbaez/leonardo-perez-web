@@ -1,0 +1,12 @@
+---
+import Star from '@lucide/astro/icons/star';
+
+interface Props {
+    size?: number;
+}
+const { size = 16 } = Astro.props;
+---
+
+<span class="inline-flex gap-0.5 text-bronze" role="img" aria-label="5 de 5 estrellas">
+    {Array.from({ length: 5 }, () => <Star size={size} fill="currentColor" stroke-width={0} aria-hidden="true" />)}
+</span>

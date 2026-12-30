@@ -1,108 +1,82 @@
 ---
-// src/components/Header.astro
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { nav, site, wa } from '../data/site';
 ---
 
-<header class="fixed w-full z-50 font-sans shadow-md">
-    
-    <div class="bg-navy-900 text-blue-100 text-xs tracking-wide py-2 border-b border-white/10 relative z-50">
-        <div class="container mx-auto px-6 flex justify-between md:justify-end items-center">
-            <span class="md:hidden flex items-center gap-2 text-white font-bold text-[10px] uppercase tracking-widest">
-                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                Villa Ballester, San Martín
-            </span>
-            <div class="hidden md:flex gap-8 font-medium text-[11px] uppercase tracking-widest opacity-90">
-                <span class="flex items-center gap-2 cursor-default">Lun a Vie, 9 a 19hs</span>
-                <a href="mailto:leotoon71@gmail.com" class="hover:text-white transition-colors flex items-center gap-2">leotoon71@gmail.com</a>
+<header id="site-header" class="group sticky top-0 z-50 border-b border-transparent bg-ivory transition-[background-color,border-color] duration-300 data-scrolled:border-line data-scrolled:bg-ivory/85 data-scrolled:backdrop-blur-lg data-open:bg-ivory">
+    <nav class="wrap flex h-18 items-center justify-between gap-6" aria-label="Principal">
+        <a href="#inicio" class="flex min-h-11 flex-col justify-center text-navy-950 sm:flex-row sm:items-center sm:gap-4">
+            <span class="font-serif text-[1.3rem] font-semibold leading-none tracking-[0.05em] xl:text-2xl">LEONARDO PÉREZ</span>
+            <span class="hidden h-5 w-px bg-bronze sm:block" aria-hidden="true"></span>
+            <span class="mt-1 text-[0.625rem] font-medium leading-none tracking-[0.2em] text-ink sm:mt-0 sm:text-[0.6875rem]">ESTUDIO JURÍDICO</span>
+        </a>
+
+        <div class="flex items-center gap-7 xl:gap-9">
+            <ul class="hidden items-center gap-8 xl:flex">
+                {nav.map((item) => (
+                    <li>
+                        <a href={item.href} class="inline-flex min-h-11 items-center text-sm font-medium text-navy-950 decoration-bronze underline-offset-8 hover:underline">{item.label}</a>
+                    </li>
+                ))}
+            </ul>
+
+            <a href={wa()} target="_blank" rel="noopener" class="btn btn-navy hidden min-h-11! px-5! py-2! text-sm! md:inline-flex">
+                <WhatsAppIcon class="size-4" />
+                Consultar
+            </a>
+
+            <button id="menu-toggle" type="button" class="-mr-2.5 grid size-11 place-items-center text-navy-950 xl:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú">
+                <Menu size={24} stroke-width={1.5} class="group-data-open:hidden" />
+                <X size={24} stroke-width={1.5} class="hidden group-data-open:block" />
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" inert class="invisible absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] -translate-y-2 overflow-y-auto border-t border-line bg-ivory opacity-0 transition-[opacity,transform,visibility] duration-250 ease-out-soft group-data-open:visible group-data-open:translate-y-0 group-data-open:opacity-100 xl:hidden" data-lenis-prevent>
+        <div class="wrap flex min-h-full flex-col justify-between gap-10 py-8">
+            <ul>
+                {nav.map((item) => (
+                    <li class="border-b border-line">
+                        <a href={item.href} class="block py-4 font-serif text-3xl font-medium text-navy-950">{item.label}</a>
+                    </li>
+                ))}
+            </ul>
+            <div>
+                <a href={wa()} target="_blank" rel="noopener" class="btn btn-navy w-full">
+                    <WhatsAppIcon />
+                    Consultar por WhatsApp
+                </a>
+                <p class="mt-5 text-sm">{site.phoneDisplay}<br />Lunes a viernes de 9 a 19 h</p>
             </div>
         </div>
     </div>
-
-    <nav class="bg-white/95 backdrop-blur-xl border-b border-slate-100 relative z-40">
-        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
-            
-            <a href="#inicio" class="flex flex-col group z-50">
-                <span class="font-serif text-lg md:text-2xl tracking-wide font-bold text-navy-900 group-hover:text-blue-700 transition-colors">
-                    LEONARDO PEREZ
-                </span>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 group-hover:text-navy-900 transition-colors">
-                    Abogado • San Martín
-                </span>
-            </a>
-
-            <div class="hidden lg:flex items-center gap-8">
-                <a href="#sobre-mi" class="text-xs font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 transition-colors">Sobre el Dr.</a>
-                <a href="#servicios" class="text-xs font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 transition-colors">Especialidades</a>
-                <a href="#ubicacion" class="text-xs font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 transition-colors">Ubicación</a>
-            </div>
-
-            <div class="flex items-center gap-4 z-50">
-                
-                <a href="https://wa.me/5491157203891?text=Hola%20Dr.%20Pérez,%20le%20escribo%20desde%20su%20web.%20Quisiera%20realizar%20una%20consulta." target="_blank" class="hidden md:flex items-center bg-navy-900 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-xs font-bold uppercase tracking-widest transition-all shadow-lg shadow-blue-900/20">
-                    Consulta Inmediata
-                </a>
-
-                <button id="menu-toggle" class="lg:hidden text-navy-900 focus:outline-none w-8 h-8 relative flex flex-col justify-center items-center gap-1.5 group">
-                    <span id="line-1" class="w-6 h-0.5 bg-navy-900 rounded-full transition-all duration-300 ease-in-out transform origin-center"></span>
-                    <span id="line-2" class="w-6 h-0.5 bg-navy-900 rounded-full transition-all duration-300 ease-in-out"></span>
-                    <span id="line-3" class="w-6 h-0.5 bg-navy-900 rounded-full transition-all duration-300 ease-in-out transform origin-center"></span>
-                </button>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0">
-            <div class="flex flex-col p-6 space-y-4">
-                <a href="#inicio" class="mobile-link block text-sm font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 py-2 border-b border-slate-50">Inicio</a>
-                <a href="#sobre-mi" class="mobile-link block text-sm font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 py-2 border-b border-slate-50">Sobre el Dr.</a>
-                <a href="#servicios" class="mobile-link block text-sm font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 py-2 border-b border-slate-50">Especialidades</a>
-                <a href="#ubicacion" class="mobile-link block text-sm font-bold uppercase tracking-widest text-navy-900 hover:text-blue-600 py-2 border-b border-slate-50">Ubicación</a>
-                <div class="pt-4">
-                    <p class="text-xs text-slate-400 uppercase tracking-widest mb-2">Contacto Directo</p>
-                    <a href="https://wa.me/5491157203891" class="text-navy-900 font-bold text-lg">11 5720-3891</a>
-                </div>
-            </div>
-        </div>
-    </nav>
 </header>
 
 <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const line1 = document.getElementById('line-1');
-    const line2 = document.getElementById('line-2');
-    const line3 = document.getElementById('line-3');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const header = document.getElementById('site-header')!;
+    const toggle = document.getElementById('menu-toggle')!;
+    const menu = document.getElementById('mobile-menu')!;
 
-    let isMenuOpen = false;
+    const setOpen = (open: boolean) => {
+        header.toggleAttribute('data-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.inert = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
 
-    function toggleMenu() {
-        isMenuOpen = !isMenuOpen;
-        
-        if (mobileMenu && line1 && line2 && line3) {
-            if (isMenuOpen) {
-                mobileMenu.classList.remove('max-h-0', 'opacity-0');
-                mobileMenu.classList.add('max-h-screen', 'opacity-100');
-                
-                line1.classList.add('rotate-45', 'translate-y-2');
-                line2.classList.add('opacity-0', '-translate-x-2');
-                line3.classList.add('-rotate-45', '-translate-y-2');
-            } else {
-                mobileMenu.classList.add('max-h-0', 'opacity-0');
-                mobileMenu.classList.remove('max-h-screen', 'opacity-100');
-                
-                line1.classList.remove('rotate-45', 'translate-y-2');
-                line2.classList.remove('opacity-0', '-translate-x-2');
-                line3.classList.remove('-rotate-45', '-translate-y-2');
-            }
+    toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
+    header.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && header.hasAttribute('data-open')) {
+            setOpen(false);
+            toggle.focus();
         }
-    }
-
-    if (menuToggle) {
-        menuToggle.addEventListener('click', toggleMenu);
-    }
-
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if(isMenuOpen) toggleMenu();
-        });
     });
+    window.matchMedia('(min-width: 80rem)').addEventListener('change', () => setOpen(false));
+
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 </script>

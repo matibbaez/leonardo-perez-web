@@ -1,0 +1,51 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { steps, wa } from '../data/site';
+
+const pillars = [
+    {
+        title: 'Comunicación directa',
+        text: 'Usted habla con el Dr. Pérez sobre el avance de su causa, sin intermediarios.',
+    },
+    {
+        title: 'Honorarios transparentes',
+        text: 'Los costos se informan desde el inicio, sin letra chica ni gastos sorpresa.',
+    },
+];
+---
+
+<section class="section-y bg-navy-950 text-mist">
+    <div class="wrap">
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-0">
+            <h2 class="text-[clamp(2.5rem,1.6rem+3.2vw,4.25rem)] font-medium leading-none tracking-[-0.025em] text-white lg:col-span-7 lg:pr-10">
+                Usted va a saber en qué está su causa y cuánto le va a costar
+            </h2>
+            <dl class="lg:col-span-4 lg:col-start-9">
+                {pillars.map(({ title, text }) => (
+                    <div class="not-first:mt-6 not-first:border-t not-first:border-white/15 not-first:pt-6">
+                        <dt class="font-serif text-2xl font-semibold leading-tight text-white">{title}</dt>
+                        <dd class="mt-1.5 leading-relaxed">{text}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+
+        <h3 class="mt-16 text-3xl font-medium leading-none text-white lg:mt-24">Cómo empezamos</h3>
+        <ol class="mt-7 grid border-y border-white/15 lg:mt-8 lg:grid-cols-3">
+            {steps.map((step, i) => (
+                <li class="flex gap-6 border-white/15 py-7 not-first:border-t lg:block lg:py-10 lg:not-first:border-t-0 lg:not-first:border-l lg:not-first:pl-10">
+                    <span class="w-14 shrink-0 font-serif text-[3.25rem] font-medium leading-[0.8] text-bronze lining-nums lg:block lg:text-7xl" aria-hidden="true">0{i + 1}</span>
+                    <div class="lg:mt-9 lg:pr-8">
+                        <h4 class="text-lg font-semibold leading-tight text-white">{step.title}</h4>
+                        <p class="mt-1.5 leading-relaxed">{step.text}</p>
+                    </div>
+                </li>
+            ))}
+        </ol>
+
+        <a href={wa('Hola Dr., quisiera iniciar una evaluación de mi caso.')} target="_blank" rel="noopener" class="btn btn-bronze mt-9 w-full sm:w-auto lg:mt-10">
+            <WhatsAppIcon />
+            Contar mi caso
+        </a>
+    </div>
+</section>

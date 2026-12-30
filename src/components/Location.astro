@@ -1,0 +1,60 @@
+---
+import Clock from '@lucide/astro/icons/clock';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Navigation from '@lucide/astro/icons/navigation';
+import Phone from '@lucide/astro/icons/phone';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, wa } from '../data/site';
+---
+
+<section id="ubicacion" class="section-y border-t border-line">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-0">
+        <div class="lg:col-span-5">
+            <h2 class="title-lg">Visítenos en Villa Ballester</h2>
+            <p class="mt-5 leading-relaxed">
+                El estudio está en el centro comercial de Villa Ballester, con estacionamiento en la zona.
+            </p>
+
+            <dl class="mt-9 border-b border-line [&_dt]:flex [&_dt]:items-center [&_dt]:gap-3 [&_dt]:text-sm [&_dt]:font-semibold [&_dt]:text-navy-950 [&_svg]:text-bronze-dark [&>div]:grid [&>div]:gap-1.5 [&>div]:border-t [&>div]:border-line [&>div]:py-4 sm:[&>div]:grid-cols-[9rem_1fr] sm:[&>div]:gap-4">
+                <div>
+                    <dt><MapPin size={18} stroke-width={1.5} aria-hidden="true" />Dirección</dt>
+                    <dd>{site.street}<br />Villa Ballester, San Martín</dd>
+                </div>
+                <div>
+                    <dt><Clock size={18} stroke-width={1.5} aria-hidden="true" />Horarios</dt>
+                    <dd>Lunes a viernes de 9 a 19 h<br />Sábados con turno previo</dd>
+                </div>
+                <div>
+                    <dt><Phone size={18} stroke-width={1.5} aria-hidden="true" />Teléfono</dt>
+                    <dd><a href={`tel:${site.phoneE164}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.phoneDisplay}</a></dd>
+                </div>
+                <div>
+                    <dt><Mail size={18} stroke-width={1.5} aria-hidden="true" />Correo</dt>
+                    <dd><a href={`mailto:${site.email}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.email}</a></dd>
+                </div>
+            </dl>
+
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            <a href={wa('Hola Dr. Pérez, quisiera solicitar un turno en su estudio.')} target="_blank" rel="noopener" class="btn btn-navy">
+                <WhatsAppIcon />
+                Solicitar turno por WhatsApp
+            </a>
+            <a href={site.mapDirections} target="_blank" rel="noopener" class="btn btn-line">
+                <Navigation size={17} stroke-width={1.75} aria-hidden="true" />
+                Cómo llegar
+            </a>
+            </div>
+        </div>
+
+        <div class="relative h-[26rem] overflow-hidden rounded-md border border-line bg-stone lg:col-span-6 lg:col-start-7 lg:h-full">
+            <iframe
+                src={site.mapEmbed}
+                title="Mapa: Arenales 3889, Villa Ballester, San Martín"
+                loading="lazy"
+                allowfullscreen
+                class="size-full border-0 grayscale-[0.85] sepia-[0.18] contrast-[0.95] transition-[filter] duration-500 hover:filter-none"
+            ></iframe>
+        </div>
+    </div>
+</section>

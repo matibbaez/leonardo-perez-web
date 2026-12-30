@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Star from '@lucide/astro/icons/star';
+import portrait from '../assets/leonardo-perez.png';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, wa } from '../data/site';
+---
+
+<section id="inicio" class="relative">
+    <div class="wrap lg:flex lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:items-center">
+        <div class="pt-8 pb-10 sm:pt-14 sm:pb-14 lg:w-[53%] lg:py-14">
+            <p class="rise flex items-center gap-2 text-sm font-medium text-bronze-dark">
+                <MapPin size={16} stroke-width={1.75} aria-hidden="true" />
+                {site.street}, Villa Ballester
+            </p>
+
+            <h1 class="rise mt-5 text-[clamp(2.75rem,1.7rem+3.5vw,4.5rem)] font-medium leading-none tracking-[-0.03em] lg:mt-7" style="animation-delay: 80ms">
+                <span class="xl:block">Abogado de familia,</span>{' '}
+                <span class="xl:block xl:whitespace-nowrap">comercial y previsional</span>{' '}
+                <span class="xl:block">en Villa Ballester</span>
+            </h1>
+
+            <p class="rise mt-6 max-w-[33rem] leading-relaxed lg:mt-7 lg:text-lg" style="animation-delay: 160ms">
+                <strong class="font-semibold text-navy-950">{site.lawyer}</strong>, egresado de la UBA. Más de 15 años de trabajo en los tribunales de la Provincia de Buenos Aires.
+            </p>
+
+            <div class="rise mt-7 flex flex-col gap-3 sm:flex-row lg:mt-9" style="animation-delay: 240ms">
+                <a href={wa('Hola Dr. Pérez, quisiera asesoramiento sobre un tema legal.')} target="_blank" rel="noopener" class="btn btn-navy">
+                    <WhatsAppIcon />
+                    Consultar por WhatsApp
+                </a>
+                <a href="#servicios" class="btn btn-line">Ver áreas de práctica</a>
+            </div>
+
+            <a href={site.googleProfile} target="_blank" rel="noopener" class="rise mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-ink decoration-bronze underline-offset-4 hover:underline lg:mt-6" style="animation-delay: 240ms">
+                <Star size={16} fill="currentColor" stroke-width={0} class="text-bronze" aria-hidden="true" />
+                <span><span class="font-semibold text-navy-950">{site.google.rating}</span> · {site.google.count} reseñas en Google</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="unveil panel relative h-[27rem] overflow-hidden sm:h-[34rem] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[57%] lg:h-auto">
+        <Image
+            src={portrait}
+            alt="Dr. Leonardo Javier Pérez, abogado en Villa Ballester, San Martín"
+            widths={[400, 560, 704]}
+            sizes="(min-width: 64rem) 600px, 390px"
+            loading="eager"
+            fetchpriority="high"
+            class="absolute bottom-0 left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2 saturate-[0.82] lg:h-[93%]"
+        />
+    </div>
+</section>
+
+<style>
+    /* Fondo de estudio casi plano: sin halo detrás de la figura. */
+    .panel { background: linear-gradient(to bottom, #56657A, #3A4A61 60%, #1C2A40); }
+
+    /* El traje se funde con el azul en la base, como en una foto con luz de estudio. */
+    .panel::after {
+        content: "";
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(to top, #0F1C31 0%, rgb(15 28 49 / 0.62) 32%, transparent);
+        pointer-events: none;
+    }
+</style>

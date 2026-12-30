@@ -1,84 +1,62 @@
 ---
-import '../styles/global.css'; 
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '../styles/global.css';
+import serifFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import { site } from '../data/site';
+import { buildSchema } from '../data/schema';
 
 interface Props {
     title: string;
+    description: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
+const schema = buildSchema(canonical, ogImage);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content="Sitio web del Abogado Leonardo Perez" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <meta name="generator" content={Astro.generator} />
-        
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-        
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta name="theme-color" content="#FAFAF8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_AR" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${site.lawyer}, abogado en Villa Ballester`} />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     </head>
-    <body class="font-sans bg-slate-50 text-slate-800 antialiased">
-        
+    <body class="font-sans bg-ivory text-ink antialiased">
         <slot />
 
         <script>
             import Lenis from 'lenis';
 
-            const lenis = new Lenis({
-                duration: 1.2,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                smoothWheel: true,
-            });
-
-            // Le decimos a TS que 'time' es un número
-            function raf(time: number) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
+            // Con "reducir movimiento" activo queda el scroll nativo.
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                new Lenis({ autoRaf: true, lerp: 0.12, anchors: { offset: -24 } });
             }
-
-            requestAnimationFrame(raf);
-
-            // Arreglo del error de 'this'
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    // Usamos e.currentTarget en lugar de 'this' y lo forzamos como Elemento HTML
-                    const target = e.currentTarget as HTMLAnchorElement;
-                    const href = target.getAttribute('href');
-                    
-                    if (href && href !== '#') {
-                        lenis.scrollTo(href);
-                    }
-                });
-            });
         </script>
-
-        <style is:global>
-            html.lenis, html.lenis body {
-                height: auto;
-            }
-            
-            .lenis.lenis-smooth {
-                scroll-behavior: auto !important;
-            }
-            
-            .lenis.lenis-smooth [data-lenis-prevent] {
-                overscroll-behavior: contain;
-            }
-            
-            .lenis.lenis-stopped {
-                overflow: hidden;
-            }
-            
-            .lenis.lenis-scrolling iframe {
-                pointer-events: none;
-            }
-        </style>
     </body>
 </html>

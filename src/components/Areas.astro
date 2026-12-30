@@ -1,0 +1,50 @@
+---
+import BriefcaseBusiness from '@lucide/astro/icons/briefcase-business';
+import Landmark from '@lucide/astro/icons/landmark';
+import Users from '@lucide/astro/icons/users';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { areas, wa } from '../data/site';
+
+const icons = { familia: Users, comercial: BriefcaseBusiness, previsional: Landmark };
+---
+
+<section id="servicios" class="section-y border-y border-line bg-white">
+    <div class="wrap">
+        <div class="grid gap-5 lg:grid-cols-12 lg:items-end">
+            <h2 class="title-lg lg:col-span-7">Áreas de práctica</h2>
+            <p class="max-w-md leading-relaxed lg:col-span-5 lg:justify-self-end">
+                Estudio jurídico en San Martín, con práctica en los tribunales de la Provincia de Buenos Aires.
+            </p>
+        </div>
+
+        <ul class="mt-10 grid overflow-hidden rounded-md border border-[#C9C8C2] bg-ivory lg:mt-14 lg:grid-cols-3">
+            {areas.map((area, i) => {
+                const Icon = icons[area.icon];
+                return (
+                    <li class="flex flex-col border-[#C9C8C2] not-first:border-t lg:not-first:border-t-0 lg:not-first:border-l">
+                        <div class="grow px-6 pt-6 pb-4 lg:px-8 lg:pt-8">
+                            <div class="flex items-center justify-between text-bronze-dark">
+                                <span class="font-serif text-[2.75rem] font-medium leading-none lining-nums" aria-hidden="true">0{i + 1}</span>
+                                <Icon size={34} stroke-width={1.4} aria-hidden="true" />
+                            </div>
+                            <h3 class="mt-6 text-[2.375rem] font-semibold leading-[0.95] tracking-[-0.02em] xl:text-[2.75rem]">{area.title}</h3>
+                            <p class="mt-3.5 leading-normal lg:min-h-12">{area.intro}</p>
+                            <ul class="mt-5 text-[1.0625rem] font-medium leading-snug text-navy-950">
+                                {area.items.map((item) => <li class="border-t border-line py-3">{item}</li>)}
+                            </ul>
+                        </div>
+                        <a href={wa(area.message)} target="_blank" rel="noopener" class="flex min-h-15 items-center justify-between gap-4 border-t border-[#C9C8C2] px-6 font-semibold text-navy-950 transition-colors duration-200 -outline-offset-4 hover:bg-navy-950 hover:text-white lg:px-8" aria-label={`Consultar por ${area.title} en WhatsApp`}>
+                            Consultar por este tema
+                            <WhatsAppIcon class="size-5" />
+                        </a>
+                    </li>
+                );
+            })}
+        </ul>
+
+        <p class="mt-6 leading-relaxed">
+            El estudio también atiende casos laborales y sucesiones.
+            <a href={wa('Hola Dr. Pérez, quisiera hacer una consulta sobre otro tema legal.')} target="_blank" rel="noopener" class="link text-navy-950">Consultar por otro tema</a>
+        </p>
+    </div>
+</section>

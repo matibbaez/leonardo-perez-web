@@ -1,0 +1,42 @@
+---
+import { wa } from '../data/site';
+
+const facts = [
+    { label: 'Formación', value: 'Universidad de Buenos Aires (UBA)' },
+    { label: 'Trayectoria', value: 'Más de 15 años en los tribunales de la Provincia de Buenos Aires' },
+    { label: 'Fueros', value: 'Familia y Laboral' },
+    { label: 'Atención', value: 'En el estudio o por videollamada' },
+];
+---
+
+<section id="sobre-mi" class="section-y">
+    <div class="wrap grid gap-14 lg:grid-cols-12 lg:gap-0">
+        <figure class="lg:col-span-6">
+            <blockquote class="font-serif text-[clamp(2.125rem,1.3rem+3.3vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.02em] text-balance text-navy-950 lg:-indent-[0.42em]">
+                “Fundé este estudio con una premisa clara: un trato directo y una comunicación sin tecnicismos.”
+            </blockquote>
+            <figcaption class="mt-8 flex items-center gap-4 lg:mt-12">
+                <span class="h-px w-10 bg-bronze" aria-hidden="true"></span>
+                <span class="font-serif text-[1.75rem] font-medium italic text-navy-950">Leonardo J. Pérez</span>
+            </figcaption>
+        </figure>
+
+        <div class="lg:col-span-5 lg:col-start-8 lg:pt-2">
+            <h2 class="text-[2rem] font-semibold leading-none">Sobre el Dr. Pérez</h2>
+            <p class="mt-5 leading-[1.75]">
+                Mi especialidad es la protección de los derechos del niño, los trámites de alimentos y el cuidado personal, siempre velando por los derechos de las minorías. Cada caso se aborda con dedicación total, como si fuera propio.
+            </p>
+
+            <dl class="mt-8 border-b border-line">
+                {facts.map(({ label, value }) => (
+                    <div class="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-line py-4 text-[0.9375rem] leading-relaxed">
+                        <dt>{label}</dt>
+                        <dd class="font-medium text-navy-950">{value}</dd>
+                    </div>
+                ))}
+            </dl>
+
+            <a href={wa('Hola Dr., quisiera iniciar una evaluación de mi caso.')} target="_blank" rel="noopener" class="link mt-5 text-navy-950">Hacer una consulta</a>
+        </div>
+    </div>
+</section>

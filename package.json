@@ -9,6 +9,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@lucide/astro": "^1.96.0",
     "@tailwindcss/vite": "^4.1.17",
     "astro": "^5.16.0",
     "lenis": "^1.3.15",
