@@ -9,60 +9,82 @@ import { site, wa } from '../data/site';
 
 <section id="inicio" class="relative">
     <div class="wrap lg:flex lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:items-center">
-        <div class="pt-8 pb-10 sm:pt-14 sm:pb-14 lg:w-[53%] lg:py-14">
+        <div class="pt-5 pb-3 sm:pt-14 sm:pb-14 lg:w-[53%] lg:py-14">
             <p class="rise flex items-center gap-2 text-sm font-medium text-bronze-dark">
                 <MapPin size={16} stroke-width={1.75} aria-hidden="true" />
                 {site.street}, Villa Ballester
             </p>
 
-            <h1 class="rise mt-5 text-[clamp(2.75rem,1.7rem+3.5vw,4.5rem)] font-medium leading-none tracking-[-0.03em] lg:mt-7" style="animation-delay: 80ms">
-                <span class="xl:block">Abogado de familia,</span>{' '}
-                <span class="xl:block xl:whitespace-nowrap">comercial y previsional</span>{' '}
-                <span class="xl:block">en Villa Ballester</span>
+            <h1 class="rise mt-3.5 text-[clamp(2.125rem,1.5rem+3.75vw,4.5rem)] sm:mt-5 font-medium leading-none tracking-[-0.03em] lg:mt-7" style="animation-delay: 80ms">
+                <span class="min-[370px]:max-sm:block xl:block">Abogado de familia,</span>{' '}
+                <span class="min-[370px]:max-sm:block xl:block xl:whitespace-nowrap">comercial y previsional</span>{' '}
+                <span class="min-[370px]:max-sm:block xl:block">en Villa Ballester</span>
             </h1>
 
-            <p class="rise mt-6 max-w-[33rem] leading-relaxed lg:mt-7 lg:text-lg" style="animation-delay: 160ms">
+            <p class="rise mt-4 max-w-[33rem] text-[0.9375rem] leading-relaxed sm:mt-6 sm:text-base lg:mt-7 lg:text-lg" style="animation-delay: 160ms">
                 <strong class="font-semibold text-navy-950">{site.lawyer}</strong>, egresado de la UBA. Más de 15 años de trabajo en los tribunales de la Provincia de Buenos Aires.
             </p>
+            <p class="rise mt-2.5 max-w-[33rem] text-[0.9375rem] font-medium leading-relaxed sm:mt-4 sm:text-base text-navy-950 lg:text-lg" style="animation-delay: 160ms">
+                La consulta se solicita previamente por WhatsApp y puede ser presencial o virtual.
+            </p>
 
-            <div class="rise mt-7 flex flex-col gap-3 sm:flex-row lg:mt-9" style="animation-delay: 240ms">
-                <a href={wa('Hola Dr. Pérez, quisiera asesoramiento sobre un tema legal.')} target="_blank" rel="noopener" class="btn btn-navy">
+            <div class="rise mt-5 flex flex-col sm:mt-7 gap-3 sm:flex-row lg:mt-9 lg:flex-col lg:items-start xl:flex-row" style="animation-delay: 240ms">
+                <a href={wa('Hola Dr. Pérez, quisiera solicitar una consulta.')} target="_blank" rel="noopener" class="btn btn-navy max-sm:px-4">
                     <WhatsAppIcon />
-                    Consultar por WhatsApp
+                    Solicitar consulta por WhatsApp
                 </a>
-                <a href="#servicios" class="btn btn-line">Ver áreas de práctica</a>
+                <a href="#servicios" class="btn btn-line max-sm:hidden">Ver áreas de práctica</a>
             </div>
 
-            <a href={site.googleProfile} target="_blank" rel="noopener" class="rise mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-ink decoration-bronze underline-offset-4 hover:underline lg:mt-6" style="animation-delay: 240ms">
-                <Star size={16} fill="currentColor" stroke-width={0} class="text-bronze" aria-hidden="true" />
-                <span><span class="font-semibold text-navy-950">{site.google.rating}</span> · {site.google.count} reseñas en Google</span>
-            </a>
+            <div class="rise mt-1.5 flex flex-wrap items-center justify-between gap-x-4 whitespace-nowrap sm:mt-4 lg:mt-6" style="animation-delay: 240ms">
+                <a href={site.googleProfile} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 text-sm text-ink decoration-bronze underline-offset-4 hover:underline">
+                    <Star size={16} fill="currentColor" stroke-width={0} class="text-bronze" aria-hidden="true" />
+                    <span><span class="font-semibold text-navy-950">{site.google.rating}</span> · {site.google.count} reseñas en Google</span>
+                </a>
+                <a href="#servicios" class="link text-sm text-navy-950 sm:hidden">Áreas de práctica</a>
+            </div>
         </div>
     </div>
 
-    <div class="unveil panel relative h-[27rem] overflow-hidden sm:h-[34rem] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[57%] lg:h-auto">
+    <div class="unveil panel relative h-[22rem] overflow-hidden sm:h-[34rem] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[57%] lg:h-auto">
         <Image
             src={portrait}
             alt="Dr. Leonardo Javier Pérez, abogado en Villa Ballester, San Martín"
-            widths={[400, 560, 704]}
-            sizes="(min-width: 64rem) 600px, 390px"
+            widths={[480, 720, 958]}
+            sizes="(min-width: 40rem) 520px, 80vw"
             loading="eager"
             fetchpriority="high"
-            class="absolute bottom-0 left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2 saturate-[0.82] lg:h-[93%]"
+            class="portrait absolute left-1/2 h-auto max-w-none -translate-x-1/2 saturate-[0.9]"
         />
     </div>
 </section>
 
 <style>
     /* Fondo de estudio casi plano: sin halo detrás de la figura. */
-    .panel { background: linear-gradient(to bottom, #56657A, #3A4A61 60%, #1C2A40); }
+    .panel {
+        container-type: size;
+        background: linear-gradient(to bottom, #56657A, #3A4A61 58%, #18263C);
+    }
 
-    /* El traje se funde con el azul en la base, como en una foto con luz de estudio. */
+    /* El retrato ocupa el 86% del alto y apoya en la base; los brazos, que la foto
+       original corta en los bordes, se funden a los lados. */
+    .portrait {
+        bottom: 0;
+        width: min(106cqw, 64.4cqh);
+        mask-image: linear-gradient(to right, transparent, #000 15%, #000 86%, transparent);
+    }
+
+    /* En celular el panel es bajo: el retrato se mide por el ancho y se recorta abajo. */
+    @media (max-width: 39.99rem) {
+        .portrait { top: 8%; bottom: auto; width: 78cqw; }
+    }
+
+    /* El saco se funde con el azul en la base. */
     .panel::after {
         content: "";
         position: absolute;
-        inset: 45% 0 0;
-        background: linear-gradient(to top, #0F1C31 0%, rgb(15 28 49 / 0.62) 32%, transparent);
+        inset: 58% 0 0;
+        background: linear-gradient(to top, #0F1C31 6%, rgb(15 28 49 / 0.7) 36%, transparent);
         pointer-events: none;
     }
 </style>

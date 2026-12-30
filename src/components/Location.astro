@@ -1,4 +1,5 @@
 ---
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
 import Clock from '@lucide/astro/icons/clock';
 import Mail from '@lucide/astro/icons/mail';
 import MapPin from '@lucide/astro/icons/map-pin';
@@ -26,6 +27,10 @@ import { site, wa } from '../data/site';
                     <dd>Lunes a viernes de 9 a 19 h<br />Sábados con turno previo</dd>
                 </div>
                 <div>
+                    <dt><CalendarCheck size={18} stroke-width={1.5} aria-hidden="true" />Consultas</dt>
+                    <dd>Presenciales o virtuales, siempre con solicitud previa por WhatsApp</dd>
+                </div>
+                <div>
                     <dt><Phone size={18} stroke-width={1.5} aria-hidden="true" />Teléfono</dt>
                     <dd><a href={`tel:${site.phoneE164}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.phoneDisplay}</a></dd>
                 </div>
@@ -36,9 +41,9 @@ import { site, wa } from '../data/site';
             </dl>
 
             <div class="mt-9 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-            <a href={wa('Hola Dr. Pérez, quisiera solicitar un turno en su estudio.')} target="_blank" rel="noopener" class="btn btn-navy">
+            <a href={wa('Hola Dr. Pérez, quisiera solicitar una consulta.')} target="_blank" rel="noopener" class="btn btn-navy">
                 <WhatsAppIcon />
-                Solicitar turno por WhatsApp
+                Solicitar consulta por WhatsApp
             </a>
             <a href={site.mapDirections} target="_blank" rel="noopener" class="btn btn-line">
                 <Navigation size={17} stroke-width={1.75} aria-hidden="true" />

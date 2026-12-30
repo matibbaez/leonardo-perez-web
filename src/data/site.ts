@@ -55,7 +55,7 @@ export const areas = [
 ] as const;
 
 export const steps = [
-    { title: 'Primer contacto', text: 'Nos cuenta su caso por WhatsApp.' },
+    { title: 'Solicitud de consulta', text: 'Nos escribe previamente por WhatsApp y elige si la consulta será presencial o virtual.' },
     { title: 'Evaluación', text: 'Analizamos la viabilidad sin costo.' },
     { title: 'Acción legal', text: 'Si decide avanzar, iniciamos el reclamo.' },
 ];
