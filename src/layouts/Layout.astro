@@ -11,11 +11,14 @@ import { buildSchema } from '../data/schema';
 interface Props {
     title: string;
     description: string;
+    /** Texto al compartir el link; si falta, se usa description. */
+    ogDescription?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogDescription = description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.jpg', Astro.site).href;
+// Subir el v= al cambiar og.jpg: WhatsApp y las redes guardan la imagen por URL.
+const ogImage = new URL('/og.jpg?v=2', Astro.site).href;
 const schema = buildSchema(canonical, ogImage);
 ---
 
@@ -34,13 +37,16 @@ const schema = buildSchema(canonical, ogImage);
         <meta property="og:locale" content="es_AR" />
         <meta property="og:site_name" content={site.name} />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        <meta property="og:description" content={ogDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={`${site.lawyer}, abogado en Villa Ballester`} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={ogDescription} />
+        <meta name="twitter:image" content={ogImage} />
 
         <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
         <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
