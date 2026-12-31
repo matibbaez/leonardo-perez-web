@@ -11,7 +11,10 @@ export const site = {
     lawyer: 'Dr. Leonardo Javier Pérez',
     phoneDisplay: '11 5720-3891',
     phoneE164: `+${PHONE}`,
-    email: 'leotoon71@gmail.com',
+    // Segunda línea: solo llamadas, WhatsApp sigue en la principal.
+    phone2Display: '11 7271-5990',
+    phone2E164: '+5491172715990',
+    email: 'contacto@estudioleonardoperez.com.ar',
     street: 'Arenales 3889',
     postalCode: 'B1653',
     geo: { lat: -34.5615365, lng: -58.5535826 },

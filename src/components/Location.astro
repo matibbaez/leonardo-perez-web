@@ -7,6 +7,9 @@ import Navigation from '@lucide/astro/icons/navigation';
 import Phone from '@lucide/astro/icons/phone';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { site, wa } from '../data/site';
+
+// El correo puede cortar después de la arroba en columnas angostas.
+const [emailUser, emailDomain] = site.email.split('@');
 ---
 
 <section id="ubicacion" class="section-y border-t border-line">
@@ -32,11 +35,14 @@ import { site, wa } from '../data/site';
                 </div>
                 <div>
                     <dt><Phone size={18} stroke-width={1.5} aria-hidden="true" />Teléfono</dt>
-                    <dd><a href={`tel:${site.phoneE164}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.phoneDisplay}</a></dd>
+                    <dd class="flex flex-wrap gap-x-6 gap-y-5">
+                        <a href={`tel:${site.phoneE164}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.phoneDisplay}</a>
+                        <a href={`tel:${site.phone2E164}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.phone2Display}</a>
+                    </dd>
                 </div>
                 <div>
                     <dt><Mail size={18} stroke-width={1.5} aria-hidden="true" />Correo</dt>
-                    <dd><a href={`mailto:${site.email}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline">{site.email}</a></dd>
+                    <dd><a href={`mailto:${site.email}`} class="-my-2.5 inline-flex min-h-11 items-center underline-offset-4 hover:underline"><span>{emailUser}@<wbr />{emailDomain}</span></a></dd>
                 </div>
             </dl>
 
