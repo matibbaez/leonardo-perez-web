@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import MapPin from '@lucide/astro/icons/map-pin';
 import Star from '@lucide/astro/icons/star';
-import portrait from '../assets/leonardo-perez.png';
+import portrait from '../assets/leonardo-perez.jpg';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { site, wa } from '../data/site';
 ---
@@ -46,45 +46,15 @@ import { site, wa } from '../data/site';
         </div>
     </div>
 
-    <div class="unveil panel relative h-[22rem] overflow-hidden sm:h-[34rem] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[57%] lg:h-auto">
+    <div class="unveil relative aspect-[10/9] overflow-hidden bg-stone sm:aspect-[4/3] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[57%] lg:aspect-auto">
         <Image
             src={portrait}
             alt="Dr. Leonardo Javier Pérez, abogado en Villa Ballester, San Martín"
-            widths={[480, 720, 958]}
-            sizes="(min-width: 40rem) 520px, 80vw"
+            widths={[480, 828, 1080, 1280]}
+            sizes="(min-width: 64rem) max(43vw, 50rem), 100vw"
             loading="eager"
             fetchpriority="high"
-            class="portrait absolute left-1/2 h-auto max-w-none -translate-x-1/2 saturate-[0.9]"
+            class="absolute inset-0 size-full object-cover object-top"
         />
     </div>
 </section>
-
-<style>
-    /* Fondo de estudio casi plano: sin halo detrás de la figura. */
-    .panel {
-        container-type: size;
-        background: linear-gradient(to bottom, #56657A, #3A4A61 58%, #18263C);
-    }
-
-    /* El retrato ocupa el 86% del alto y apoya en la base; los brazos, que la foto
-       original corta en los bordes, se funden a los lados. */
-    .portrait {
-        bottom: 0;
-        width: min(106cqw, 64.4cqh);
-        mask-image: linear-gradient(to right, transparent, #000 15%, #000 86%, transparent);
-    }
-
-    /* En celular el panel es bajo: el retrato se mide por el ancho y se recorta abajo. */
-    @media (max-width: 39.99rem) {
-        .portrait { top: 8%; bottom: auto; width: 78cqw; }
-    }
-
-    /* El saco se funde con el azul en la base. */
-    .panel::after {
-        content: "";
-        position: absolute;
-        inset: 58% 0 0;
-        background: linear-gradient(to top, #0F1C31 6%, rgb(15 28 49 / 0.7) 36%, transparent);
-        pointer-events: none;
-    }
-</style>
